@@ -31,6 +31,7 @@ public class DisplayPuntosScript : MonoBehaviour
     public void SumarTurnoDisplayRPC()
     {
         turno++;
+    if (txt_Turno != null)
         txt_Turno.text = "Turno " + turno.ToString();
         
     }

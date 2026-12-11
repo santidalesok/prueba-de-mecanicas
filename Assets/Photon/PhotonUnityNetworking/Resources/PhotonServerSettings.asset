@@ -70,6 +70,10 @@ MonoBehaviour:
   - RecibirPelotaRPC
   - RecogerPelotaRPC
   - sacarParentRPC
+  - ClienteListo
+  - ComenzarPartida
+  - EjecutarAccion
+  - SolicitarAccion
   DisableAutoOpenWizard: 1
   ShowSettings: 0
   DevRegionSetOnce: 1
