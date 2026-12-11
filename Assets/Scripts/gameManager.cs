@@ -15,6 +15,16 @@ public enum estado
     AtaqueP2DefensaP1,
 }
 
+[System.Serializable]
+public class CanchaConfig
+{
+    public string nombre;
+    [Tooltip("Objetos que se muestran con esta cancha. NO incluir el objeto que tiene marcadorScript ni DisplayPuntosScript.")]
+    public GameObject[] objetos;
+    public bool usarColorFondo;
+    public Color colorFondo = Color.black;
+}
+
 /// <summary>
 /// MODELO DE RED (resumen):
 ///  1. El jugador local solo PIDE una acción  -> SolicitarAccion (RPC al master).
@@ -48,6 +58,8 @@ public class gameManager : MonoBehaviourPunCallbacks
 
     [Header("Objetos")]
     public GameObject ball;
+    [Tooltip("YSort de la pelota (opcional). Hace que, al volar, se ordene por su sombra en el suelo y no por su altura.")]
+    public YSort ballSort;
     public GameObject casillaIluminadaPrefab;
     public GameObject ballHolderAlto;
     public GameObject ballHolderBajo;
@@ -83,7 +95,13 @@ public class gameManager : MonoBehaviourPunCallbacks
     public string escenaLobby = "LobbyMultijugador";
     public string escenaMenu = "Menu";
 
+    [Header("Canchas")]
+    [Tooltip("Todas las canchas. Al empezar se apagan los objetos de TODAS y se encienden solo los de la elegida en el lobby.")]
+    public CanchaConfig[] canchas;
+
     [Header("Pruebas")]
+    [Tooltip("Cancha que se usa en modoPruebaOffline (índice de la lista 'Canchas').")]
+    public int canchaPrueba = 0;
     [Tooltip("Permite abrir la escena Juego sola, sin lobby, y controlar los dos equipos. (No probado)")]
     public bool modoPruebaOffline = false;
 
@@ -174,6 +192,8 @@ public class gameManager : MonoBehaviourPunCallbacks
         displayPuntosScript = FindObjectOfType<DisplayPuntosScript>();
         marcadorScript = FindObjectOfType<marcadorScript>();
 
+        ApagarCanchas();
+
         InstanciarCasillas();
         DesactivarCasillasIluminadas();
         DeactivateAllButtons();
@@ -200,6 +220,7 @@ public class gameManager : MonoBehaviourPunCallbacks
         soyP1 = PhotonNetwork.IsMasterClient;
         actorP1 = PhotonNetwork.MasterClient.ActorNumber;
         AplicarSprites();
+        AplicarCancha(LeerCancha());
 
         // Aviso al master de que mi escena ya cargó; cuando estén todos, el master da la salida.
         photonView.RPC(nameof(ClienteListo), RpcTarget.MasterClient);
@@ -249,6 +270,37 @@ public class gameManager : MonoBehaviourPunCallbacks
         int idx = indiceActual;
         CancelarPendiente();
         EnviarSolicitud(a, idx, tile.x, tile.y);
+    }
+
+    // ------------------------------------------------------------------ cancha elegida
+    int LeerCancha()
+    {
+        if (controlTotal) return canchaPrueba;
+        if (PhotonNetwork.CurrentRoom != null && PhotonNetwork.CurrentRoom.CustomProperties.TryGetValue("cancha", out object v))
+            return System.Convert.ToInt32(v);
+        return 0;
+    }
+
+    void ApagarCanchas()
+    {
+        if (canchas == null) return;
+        foreach (var c in canchas)
+            if (c != null && c.objetos != null)
+                foreach (var o in c.objetos)
+                    if (o != null) o.SetActive(false);
+    }
+
+    void AplicarCancha(int indice)
+    {
+        if (canchas == null || canchas.Length == 0) return;
+        if (indice < 0 || indice >= canchas.Length) indice = 0;
+
+        ApagarCanchas();                                   // primero todas apagadas, así un objeto compartido entre canchas queda bien
+        CanchaConfig c = canchas[indice];
+        if (c.objetos != null)
+            foreach (var o in c.objetos)
+                if (o != null) o.SetActive(true);
+        if (c.usarColorFondo && Camera.main != null) Camera.main.backgroundColor = c.colorFondo;
     }
 
     // ------------------------------------------------------------------ sprites / avatares
@@ -853,10 +905,12 @@ public class gameManager : MonoBehaviourPunCallbacks
     IEnumerator VolarPelota(Vector3 a, Vector3 b, float duracion, float alturaMax, bool girar = false)
     {
         float t = 0f;
+        if (ballSort != null) ballSort.usarYSuelo = true;
         while (t < duracion)
         {
             float k = t / duracion;
             Vector3 p = Vector3.Lerp(a, b, k);
+            if (ballSort != null) ballSort.ySuelo = p.y;          // Y sin la altura del arco
             p.y += Mathf.Sin(k * Mathf.PI) * alturaMax;
             ball.transform.position = p;
             if (girar)
@@ -865,6 +919,7 @@ public class gameManager : MonoBehaviourPunCallbacks
             yield return null;
         }
         ball.transform.position = b;
+        if (ballSort != null) ballSort.usarYSuelo = false;
     }
 
     IEnumerator HitStop(float segundosReales)
