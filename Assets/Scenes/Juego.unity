@@ -1167,7 +1167,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &254184390
 Transform:
   m_ObjectHideFlags: 0
@@ -24583,7 +24583,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &272853683
 Animator:
   serializedVersion: 5
@@ -25547,6 +25547,10 @@ MonoBehaviour:
   - {fileID: 1750807970}
   - {fileID: 226890500}
   - {fileID: 1333840759}
+  animadorLeft: {fileID: 2073227176}
+  animadorRight: {fileID: 1033203760}
+  sufijoLeft: Sombrilla J1
+  sufijoRight: Sombrilla J2
   puntosLeft: 1
   puntosRight: 1
   panelGanador: {fileID: 1074787649}
@@ -25648,7 +25652,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &463863131
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -26031,7 +26035,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &565273462
 Transform:
   m_ObjectHideFlags: 0
@@ -48213,7 +48217,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &611874537
 Transform:
   m_ObjectHideFlags: 0
@@ -48421,7 +48425,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &648285073
 Transform:
   m_ObjectHideFlags: 0
@@ -49808,7 +49812,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1033203758
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -50286,7 +50290,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1091410503
 Animator:
   serializedVersion: 5
@@ -50391,7 +50395,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1097884819
 Animator:
   serializedVersion: 5
@@ -52500,7 +52504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1455932353
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -53768,7 +53772,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &1635385770
 Animator:
   serializedVersion: 5
@@ -55212,7 +55216,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!95 &2020393970
 Animator:
   serializedVersion: 5
@@ -55649,7 +55653,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!95 &2073227176
 Animator:
   serializedVersion: 5
